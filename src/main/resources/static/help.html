@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Service Connect | Help Center</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body dashboard-body">
+<div id="helpPageRoot" class="workspace-shell">
+    <aside class="workspace-sidebar">
+        <div class="logo-lockup compact">
+            <div class="logo-mark">LS</div>
+            <div>
+                <p class="mini-label">Support</p>
+                <h1>Help Center</h1>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+            <a id="helpDashboardLink" class="nav-item" href="/customer.html">Dashboard</a>
+            <a class="nav-item active" href="/help.html">Help</a>
+            <a class="nav-item" href="/profile.html">Profile</a>
+            <button id="logoutButton" class="nav-item nav-button" type="button">Logout</button>
+        </nav>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="app-topbar">
+            <div class="topbar-main">
+                <div>
+                    <p class="mini-label">Support Desk</p>
+                    <h2>Help Center</h2>
+                </div>
+                <p class="topbar-subline">Raise a ticket and track updates directly inside the app.</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="topbar-user-chip">
+                    <strong id="sessionNameTop">User</strong>
+                    <span id="sessionRoleTop">ACCOUNT</span>
+                </div>
+                <button id="refreshHelpButton" class="secondary-action" type="button">Refresh</button>
+            </div>
+        </header>
+
+        <section class="workspace-banner customer-banner">
+            <div>
+                <p class="mini-label">Support Flow</p>
+                <h3>Submit issue details clearly so your ticket can be handled faster.</h3>
+            </div>
+            <div class="banner-pills">
+                <span>In-app updates</span>
+                <span>Ticket tracking</span>
+            </div>
+        </section>
+
+        <section class="dashboard-grid-app">
+            <section class="panel panel-form">
+                <div class="panel-header compact-head">
+                    <h3>Raise Support Ticket</h3>
+                </div>
+                <form id="supportTicketForm">
+                    <div class="field">
+                        <label for="supportSubject">Subject</label>
+                        <input id="supportSubject" type="text" maxlength="120" required placeholder="Short title of your issue">
+                    </div>
+
+                    <div class="split-fields">
+                        <div class="field">
+                            <label for="supportCategory">Category</label>
+                            <select id="supportCategory" required>
+                                <option value="TECHNICAL">Technical</option>
+                                <option value="REQUEST">Request Issue</option>
+                                <option value="PROVIDER">Provider Issue</option>
+                                <option value="ACCOUNT">Account</option>
+                                <option value="PAYMENT">Payment</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="supportPriority">Priority</label>
+                            <select id="supportPriority" required>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="LOW">Low</option>
+                                <option value="HIGH">High</option>
+                                <option value="URGENT">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="supportRequestId">Related Request ID (optional)</label>
+                        <input id="supportRequestId" type="number" min="1" placeholder="Example: 23">
+                    </div>
+
+                    <div class="field">
+                        <label for="supportMessage">Issue Details</label>
+                        <textarea id="supportMessage" rows="5" maxlength="2000" required placeholder="Describe what happened, where it happened, and what you expected."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button id="supportTicketSubmitButton" class="primary-action" type="submit">Submit Ticket</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel panel-list">
+                <div class="panel-header compact-head">
+                    <h3>My Tickets</h3>
+                </div>
+                <div id="supportTicketList" class="request-list"></div>
+            </section>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header compact-head">
+                <h3>Quick FAQ</h3>
+            </div>
+            <div class="request-list">
+                <article class="review-item">
+                    <div class="review-item-head">
+                        <strong>Job not appearing for provider</strong>
+                    </div>
+                    <p class="review-comment">Check service category match and provider radius location setup.</p>
+                </article>
+                <article class="review-item">
+                    <div class="review-item-head">
+                        <strong>OTP not accepted</strong>
+                    </div>
+                    <p class="review-comment">Ensure latest OTP from customer app is used and request is in progress.</p>
+                </article>
+                <article class="review-item">
+                    <div class="review-item-head">
+                        <strong>Map current location mismatch</strong>
+                    </div>
+                    <p class="review-comment">Disable VPN/mock location, allow browser location permission, then retry.</p>
+                </article>
+            </div>
+        </section>
+
+        <div id="pageMessage" class="feedback-box hidden"></div>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

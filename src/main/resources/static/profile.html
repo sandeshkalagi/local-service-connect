@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Service Connect | Profile</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body dashboard-body">
+<div class="workspace-shell">
+    <aside class="workspace-sidebar">
+        <div class="logo-lockup compact">
+            <div class="logo-mark">LS</div>
+            <div>
+                <p class="mini-label">Account</p>
+                <h1>Workspace</h1>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+            <a id="dashboardNavLink" class="nav-item" href="/customer.html">Dashboard</a>
+            <a class="nav-item" href="/help.html">Help</a>
+            <a class="nav-item active" href="/profile.html">Profile</a>
+            <button id="logoutButton" class="nav-item nav-button" type="button">Logout</button>
+        </nav>
+
+        <section class="sidebar-card compact-card">
+            <strong id="sessionName">User</strong>
+            <span id="sessionRole">ACCOUNT</span>
+        </section>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="app-topbar">
+            <div class="topbar-main">
+                <div>
+                    <p class="mini-label">Account Center</p>
+                    <h2>Profile</h2>
+                </div>
+                <div class="topbar-breadcrumbs">
+                    <span>Workspace</span>
+                    <span>/</span>
+                    <span>Profile</span>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <div class="topbar-user-chip">
+                    <strong id="sessionNameTop">User</strong>
+                    <span id="sessionRoleTop">ACCOUNT</span>
+                </div>
+                <button id="refreshProfileButton" class="secondary-action" type="button">Refresh</button>
+            </div>
+        </header>
+
+        <section class="panel profile-panel">
+            <div class="panel-header compact-head">
+                <h3>Personal Information</h3>
+            </div>
+            <form id="profileForm" class="profile-grid">
+                <div class="field">
+                    <label for="profileName">Full Name</label>
+                    <input id="profileName" type="text" required maxlength="120">
+                </div>
+                <div class="field">
+                    <label for="profileEmail">Email</label>
+                    <input id="profileEmail" type="email" readonly>
+                </div>
+                <div class="field">
+                    <label for="profilePhone">Phone Number</label>
+                    <input id="profilePhone" type="text" maxlength="20" placeholder="+91 9876543210">
+                </div>
+                <div class="field">
+                    <label for="profileGender">Gender</label>
+                    <select id="profileGender">
+                        <option value="">Select</option>
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                        <option value="OTHER">Other</option>
+                        <option value="PREFER_NOT_TO_SAY">Prefer not to say</option>
+                    </select>
+                </div>
+                <div class="field profile-span-2">
+                    <label for="profileAddressLine">Address</label>
+                    <input id="profileAddressLine" type="text" maxlength="255" placeholder="House no, street, landmark">
+                </div>
+                <div class="field">
+                    <label for="profileCity">City</label>
+                    <input id="profileCity" type="text" maxlength="100">
+                </div>
+                <div class="field">
+                    <label for="profileState">State</label>
+                    <input id="profileState" type="text" maxlength="100">
+                </div>
+                <div class="field">
+                    <label for="profilePostalCode">Postal Code</label>
+                    <input id="profilePostalCode" type="text" maxlength="20">
+                </div>
+                <div class="field">
+                    <label for="profileCountry">Country</label>
+                    <input id="profileCountry" type="text" maxlength="100">
+                </div>
+                <div id="profileServiceCategoryRow" class="field profile-span-2 hidden">
+                    <label for="profileServiceCategory">Service Category</label>
+                    <input id="profileServiceCategory" type="text" readonly>
+                </div>
+                <div id="profileVerificationRow" class="field profile-span-2 hidden">
+                    <label for="profileVerificationStatus">Provider Verification</label>
+                    <input id="profileVerificationStatus" type="text" readonly>
+                </div>
+                <div class="form-actions profile-span-2">
+                    <button id="profileSaveButton" class="primary-action" type="submit">Save Profile</button>
+                    <span class="tiny readonly-note">Email and role are fixed for account security.</span>
+                </div>
+            </form>
+        </section>
+
+        <div id="pageMessage" class="feedback-box hidden"></div>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

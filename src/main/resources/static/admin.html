@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Service Connect | Admin</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body dashboard-body">
+<div id="adminPageRoot" class="workspace-shell">
+    <aside class="workspace-sidebar">
+        <div class="logo-lockup compact">
+            <div class="logo-mark">LS</div>
+            <div>
+                <p class="mini-label">Admin</p>
+                <h1>Operations Desk</h1>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+            <a class="nav-item active" href="/admin.html">Provider Review</a>
+            <a class="nav-item" href="/help.html">Help</a>
+            <a class="nav-item" href="/profile.html">Profile</a>
+            <button id="logoutButton" class="nav-item nav-button" type="button">Logout</button>
+        </nav>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="app-topbar">
+            <div class="topbar-main">
+                <div>
+                    <p class="mini-label">Admin Dashboard</p>
+                    <h2>Provider Approval Board</h2>
+                </div>
+                <p class="topbar-subline">Review provider applications, approve trusted operators, and reject weak or fake submissions.</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="topbar-user-chip">
+                    <strong id="sessionNameTop">Admin</strong>
+                    <span id="sessionRoleTop">ADMIN</span>
+                </div>
+                <button id="refreshAdminButton" class="secondary-action" type="button">Refresh</button>
+            </div>
+        </header>
+
+        <section class="workspace-banner provider-banner">
+            <div>
+                <p class="mini-label">Manual Approval</p>
+                <h3>Startup trust comes from reviewing providers before they enter the live marketplace.</h3>
+            </div>
+            <div class="banner-pills">
+                <span>Pending review</span>
+                <span>Approve or reject</span>
+                <span>Trust first</span>
+            </div>
+        </section>
+
+        <section class="stats-row compact-stats">
+            <article class="stat-card">
+                <span>Pending</span>
+                <strong id="adminPendingCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Approved</span>
+                <strong id="adminApprovedCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Rejected</span>
+                <strong id="adminRejectedCount">0</strong>
+            </article>
+        </section>
+
+        <section class="panel panel-list">
+            <div class="panel-header compact-head">
+                <h3>Provider Applications</h3>
+            </div>
+            <div id="adminProviderList" class="request-list"></div>
+        </section>
+
+        <div id="pageMessage" class="feedback-box hidden"></div>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

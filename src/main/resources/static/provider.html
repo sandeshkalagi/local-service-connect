@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Service Connect | Provider</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body dashboard-body">
+<div id="providerPageRoot" class="workspace-shell">
+    <aside class="workspace-sidebar">
+        <div class="logo-lockup compact">
+            <div class="logo-mark">LS</div>
+            <div>
+                <p class="mini-label">Provider</p>
+                <h1>Control Desk</h1>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+            <a class="nav-item active" href="/provider.html">Jobs</a>
+            <a class="nav-item" href="/provider-workarea.html">Work Area</a>
+            <a class="nav-item" href="/provider-verification.html">Verification</a>
+            <a class="nav-item" href="/provider-reviews.html">Ratings</a>
+            <a class="nav-item" href="/help.html">Help</a>
+            <a class="nav-item" href="/profile.html">Profile</a>
+            <button id="logoutButton" class="nav-item nav-button" type="button">Logout</button>
+        </nav>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="app-topbar">
+            <div class="topbar-main">
+                <div>
+                    <p class="mini-label">Provider Dashboard</p>
+                    <h2>Jobs Board</h2>
+                </div>
+                <p class="topbar-subline">Accept nearby jobs, update progress, and close with OTP verification.</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="topbar-user-chip">
+                    <strong id="sessionNameTop">Provider</strong>
+                    <span id="sessionRoleTop">PROVIDER</span>
+                </div>
+                <button id="refreshProviderButton" class="secondary-action" type="button">Refresh</button>
+            </div>
+        </header>
+
+        <section class="workspace-banner provider-banner">
+            <div>
+                <p class="mini-label">Field Operations</p>
+                <h3>Manage available and assigned jobs with focused workflow.</h3>
+            </div>
+            <div class="banner-pills">
+                <span>Radius based jobs</span>
+                <span>OTP secure completion</span>
+            </div>
+        </section>
+
+        <section class="stats-row compact-stats">
+            <article class="stat-card">
+                <span>Available</span>
+                <strong id="providerAvailableCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Active Jobs</span>
+                <strong id="providerAcceptedCount">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Completed</span>
+                <strong id="providerCompletedCount">0</strong>
+            </article>
+        </section>
+
+        <section class="provider-main-stack">
+            <section class="panel panel-list">
+                <div class="panel-header compact-head">
+                    <h3>Available Jobs</h3>
+                </div>
+                <div class="list-head-row">
+                    <span>Request</span>
+                    <span>Area</span>
+                    <span>Status</span>
+                    <span>Decision</span>
+                </div>
+                <div id="providerAvailableList" class="request-list"></div>
+            </section>
+
+            <section class="panel panel-list">
+                <div class="panel-header compact-head">
+                    <h3>Assigned Jobs</h3>
+                </div>
+                <div class="list-head-row">
+                    <span>Request</span>
+                    <span>Customer</span>
+                    <span>Status</span>
+                    <span>Next Step</span>
+                </div>
+                <div id="providerAssignedList" class="request-list"></div>
+            </section>
+        </section>
+
+        <div id="pageMessage" class="feedback-box hidden"></div>
+    </main>
+</div>
+
+<div id="otpModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-head">
+            <div>
+                <p class="mini-label">Completion Check</p>
+                <h3>Enter Customer OTP</h3>
+            </div>
+            <button id="otpModalClose" class="secondary-action" type="button">Close</button>
+        </div>
+        <div class="field">
+            <label for="otpInput">6-digit OTP</label>
+            <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="Enter OTP">
+        </div>
+        <p class="modal-help">Ask the customer for the OTP shown in their app after the work is completed.</p>
+        <div class="form-actions">
+            <button id="otpSubmitButton" class="primary-action" type="button">Verify And Finish</button>
+        </div>
+    </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

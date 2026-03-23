@@ -1,0 +1,9 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+
+# Local secrets
+.env
+src/main/resources/application-local.properties

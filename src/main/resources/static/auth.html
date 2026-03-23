@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Service Connect | Access</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body auth-body">
+<div class="auth-shell">
+    <aside class="auth-rail">
+        <div class="logo-lockup compact">
+            <div class="logo-mark">LS</div>
+            <div>
+                <p class="mini-label">Platform</p>
+                <h1>Local Service Connect</h1>
+            </div>
+        </div>
+
+        <div class="rail-stack">
+            <div class="rail-badge">Secure access</div>
+            <div class="rail-badge">Role-based workspace</div>
+        </div>
+    </aside>
+
+    <main class="auth-content">
+        <section class="auth-card">
+            <div class="auth-card-head">
+                <div>
+                    <p class="mini-label">Access Control</p>
+                    <h2 id="authHeading">Customer Login</h2>
+                </div>
+                <div class="tab-switch auth-mode-switch">
+                    <button class="tab-button is-active" type="button" data-auth-view="login">Login</button>
+                    <button class="tab-button" type="button" data-auth-view="register">Register</button>
+                </div>
+            </div>
+
+            <form id="loginForm" class="form-grid">
+                <div class="role-switch">
+                    <button class="role-button is-active" type="button" data-login-role="CUSTOMER">Customer</button>
+                    <button class="role-button" type="button" data-login-role="PROVIDER">Provider</button>
+                    <button class="role-button" type="button" data-login-role="ADMIN">Admin</button>
+                </div>
+                <div class="role-context-box compact-box">
+                    <strong id="roleContextTitle">Customer workspace</strong>
+                    <span id="roleContextText">Create and track service requests.</span>
+                </div>
+                <input id="loginRole" type="hidden" value="CUSTOMER">
+                <div class="field">
+                    <label for="loginEmail">Email</label>
+                    <input id="loginEmail" name="email" type="email" placeholder="Customer email" required>
+                </div>
+                <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-row">
+                        <input id="loginPassword" name="password" type="password" placeholder="Enter password" required>
+                        <button class="password-toggle" type="button" data-password-toggle="loginPassword">Show</button>
+                    </div>
+                </div>
+                <button class="primary-action" type="submit">Login</button>
+            </form>
+
+            <form id="registerForm" class="form-grid hidden">
+                <div class="field">
+                    <label for="registerName">Full Name</label>
+                    <input id="registerName" name="name" type="text" placeholder="Enter full name" required>
+                </div>
+                <div class="field">
+                    <label for="registerEmail">Email</label>
+                    <input id="registerEmail" name="email" type="email" placeholder="Enter email" required>
+                </div>
+                <div class="field">
+                    <label for="registerPassword">Password</label>
+                    <div class="password-row">
+                        <input id="registerPassword" name="password" type="password" placeholder="Create password" required>
+                        <button class="password-toggle" type="button" data-password-toggle="registerPassword">Show</button>
+                    </div>
+                </div>
+                <div class="split-fields">
+                    <div class="field">
+                        <label for="registerRole">Role</label>
+                        <select id="registerRole" name="role" required>
+                            <option value="CUSTOMER">Customer</option>
+                            <option value="PROVIDER">Provider</option>
+                        </select>
+                    </div>
+                    <div class="field" id="categoryRow">
+                        <label for="registerCategory">Category</label>
+                        <select id="registerCategory" name="serviceCategoryId">
+                            <option value="">Choose category</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="primary-action" type="submit">Create account</button>
+            </form>
+
+            <div id="authMessage" class="feedback-box hidden"></div>
+        </section>
+    </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

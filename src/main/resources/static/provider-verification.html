@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Service Connect | Provider Verification</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="app-body dashboard-body">
+<div id="providerVerificationPageRoot" class="workspace-shell">
+    <aside class="workspace-sidebar">
+        <div class="logo-lockup compact">
+            <div class="logo-mark">LS</div>
+            <div>
+                <p class="mini-label">Provider</p>
+                <h1>Control Desk</h1>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+            <a class="nav-item" href="/provider.html">Jobs</a>
+            <a class="nav-item" href="/provider-workarea.html">Work Area</a>
+            <a class="nav-item active" href="/provider-verification.html">Verification</a>
+            <a class="nav-item" href="/provider-reviews.html">Ratings</a>
+            <a class="nav-item" href="/help.html">Help</a>
+            <a class="nav-item" href="/profile.html">Profile</a>
+            <button id="logoutButton" class="nav-item nav-button" type="button">Logout</button>
+        </nav>
+    </aside>
+
+    <main class="workspace-main">
+        <header class="app-topbar">
+            <div class="topbar-main">
+                <div>
+                    <p class="mini-label">Provider Verification</p>
+                    <h2>Trust Setup</h2>
+                </div>
+                <p class="topbar-subline">Submit business and service proof so your account can be approved for live jobs.</p>
+            </div>
+            <div class="topbar-actions">
+                <div class="topbar-user-chip">
+                    <strong id="sessionNameTop">Provider</strong>
+                    <span id="sessionRoleTop">PROVIDER</span>
+                </div>
+                <button id="refreshVerificationButton" class="secondary-action" type="button">Refresh</button>
+            </div>
+        </header>
+
+        <section class="workspace-banner provider-banner">
+            <div>
+                <p class="mini-label">Trust Layer</p>
+                <h3>Approved providers can accept jobs. Pending providers can still complete setup.</h3>
+            </div>
+            <div class="banner-pills">
+                <span>Admin review</span>
+                <span>Business proof</span>
+                <span>Approval status</span>
+            </div>
+        </section>
+
+        <section class="stats-row compact-stats">
+            <article class="stat-card">
+                <span>Verification Status</span>
+                <strong id="verificationStatusBadge">Not submitted</strong>
+            </article>
+            <article class="stat-card">
+                <span>Submitted</span>
+                <strong id="verificationSubmittedAt">-</strong>
+            </article>
+            <article class="stat-card">
+                <span>Reviewed</span>
+                <strong id="verificationReviewedAt">-</strong>
+            </article>
+        </section>
+
+        <section class="dashboard-grid-app">
+            <section class="panel panel-form">
+                <div class="panel-header compact-head">
+                    <h3>Verification Details</h3>
+                </div>
+                <form id="providerVerificationForm">
+                    <div class="field">
+                        <label for="providerBusinessName">Business / Brand Name</label>
+                        <input id="providerBusinessName" type="text" maxlength="120" placeholder="Sandesh Electrical Works" required>
+                    </div>
+                    <div class="field">
+                        <label for="providerGovernmentId">Government ID / License Number</label>
+                        <input id="providerGovernmentId" type="text" maxlength="80" placeholder="Driving license, Aadhaar, GST, trade license" required>
+                    </div>
+                    <div class="field">
+                        <label for="providerServiceProof">Service Proof</label>
+                        <textarea id="providerServiceProof" rows="4" maxlength="500" placeholder="Experience, workshop details, certificates, sample jobs, references" required></textarea>
+                    </div>
+                    <div class="split-fields">
+                        <div class="field">
+                            <label for="providerExperienceYears">Years Of Experience</label>
+                            <input id="providerExperienceYears" type="number" min="0" max="60" placeholder="5">
+                        </div>
+                        <div class="field">
+                            <label for="providerReviewNotes">Admin Review Notes</label>
+                            <input id="providerReviewNotes" type="text" readonly placeholder="Visible after review">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="providerBio">Short Bio</label>
+                        <textarea id="providerBio" rows="3" maxlength="1000" placeholder="What kind of jobs you handle, your service area, and why customers should trust you."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button id="providerVerificationSubmitButton" class="primary-action" type="submit">Submit For Approval</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel panel-list">
+                <div class="panel-header compact-head">
+                    <h3>Approval Checklist</h3>
+                </div>
+                <div class="request-list">
+                    <article class="review-item">
+                        <div class="review-item-head">
+                            <strong>1. Complete profile</strong>
+                        </div>
+                        <p class="review-comment">Add your phone number, city, and address in profile so admin can verify identity faster.</p>
+                    </article>
+                    <article class="review-item">
+                        <div class="review-item-head">
+                            <strong>2. Save work area</strong>
+                        </div>
+                        <p class="review-comment">Set your work location and radius so approved jobs match your real service area.</p>
+                    </article>
+                    <article class="review-item">
+                        <div class="review-item-head">
+                            <strong>3. Submit proof clearly</strong>
+                        </div>
+                        <p class="review-comment">Use real business name, ID or license information, and enough proof for manual review.</p>
+                    </article>
+                </div>
+            </section>
+        </section>
+
+        <div id="pageMessage" class="feedback-box hidden"></div>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
