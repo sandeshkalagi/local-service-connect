@@ -90,10 +90,10 @@ SPRING_DATASOURCE_PASSWORD
 ```
 
 ### 4. Build and start
-Railway should auto-detect Maven/Spring Boot from this repo.
+This repo now includes a `Dockerfile`, so Railway can deploy it without depending on Railpack image pulls.
 
 Expected:
-- build command handled automatically by Railway/Nixpacks
+- Railway builds from the included `Dockerfile`
 - app starts on `server.port=${PORT}`
 
 ### 5. First live login
@@ -120,3 +120,4 @@ Default admin account:
 - cloud-friendly datasource env support
 - admin bootstrap account
 - static frontend served from Spring Boot
+- Docker-based Railway deployment support

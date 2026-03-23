@@ -327,6 +327,7 @@ Responsive UI improvements now added:
   - direct `SPRING_DATASOURCE_*` overrides
 - `README.md` now includes first deployment steps
 - `.env.example` now includes local and cloud variable templates
+- `Dockerfile`, `.dockerignore`, and `railway.json` added for more reliable Railway deployment
 
 ## Important Business Logic Decisions
 
