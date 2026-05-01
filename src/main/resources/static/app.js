@@ -78,7 +78,7 @@ function wireCommonUi() {
     }
     storage.token = null;
     storage.user = null;
-    window.location.href = "/auth.html";
+    window.location.href = "auth.html";
   });
 }
 
@@ -272,9 +272,9 @@ function persistAuthAndRedirect(resp) {
 
 function routeForRole(role) {
   const normalizedRole = String(role || "").toUpperCase();
-  if (normalizedRole === "ADMIN") return "/admin.html";
-  if (normalizedRole === "PROVIDER") return "/provider.html";
-  return "/customer.html";
+  if (normalizedRole === "ADMIN") return "admin.html";
+  if (normalizedRole === "PROVIDER") return "provider.html";
+  return "customer.html";
 }
 
 function applyLoginRoleUi(role, authHeading, roleContextTitle, roleContextText) {
@@ -649,13 +649,13 @@ function wireHelpPage() {
   if (dashboardLink) {
     const role = (storage.user?.role || "CUSTOMER").toUpperCase();
     if (role === "PROVIDER") {
-      dashboardLink.href = "/provider.html";
+      dashboardLink.href = "provider.html";
       dashboardLink.textContent = "Jobs Dashboard";
     } else if (role === "ADMIN") {
-      dashboardLink.href = "/admin.html";
+      dashboardLink.href = "admin.html";
       dashboardLink.textContent = "Approval Board";
     } else {
-      dashboardLink.href = "/customer.html";
+      dashboardLink.href = "customer.html";
       dashboardLink.textContent = "Create Request";
     }
   }
@@ -716,7 +716,7 @@ function renderSupportTickets(tickets) {
             <strong>#${ticket.id} ${escapeHtml(ticket.subject || "")}</strong>
             <span class="status-pill status-${String(ticket.status || "").toLowerCase()}">${escapeHtml(status)}</span>
           </div>
-          <div class="request-meta">${escapeHtml(ticket.category || "")} · ${escapeHtml(ticket.priority || "")}${ticket.relatedRequestId ? ` · Request #${ticket.relatedRequestId}` : ""}</div>
+          <div class="request-meta">${escapeHtml(ticket.category || "")} Ã‚Â· ${escapeHtml(ticket.priority || "")}${ticket.relatedRequestId ? ` Ã‚Â· Request #${ticket.relatedRequestId}` : ""}</div>
           <div class="request-desc">${escapeHtml(ticket.message || "")}</div>
           <div class="tiny">${escapeHtml(createdAt)}</div>
         </div>
@@ -732,13 +732,13 @@ function wireProfilePage() {
   if (dashboardNavLink) {
     const role = (storage.user?.role || "CUSTOMER").toUpperCase();
     if (role === "PROVIDER") {
-      dashboardNavLink.href = "/provider.html";
+      dashboardNavLink.href = "provider.html";
       dashboardNavLink.textContent = "Jobs";
     } else if (role === "ADMIN") {
-      dashboardNavLink.href = "/admin.html";
+      dashboardNavLink.href = "admin.html";
       dashboardNavLink.textContent = "Provider Review";
     } else {
-      dashboardNavLink.href = "/customer.html";
+      dashboardNavLink.href = "customer.html";
       dashboardNavLink.textContent = "Requests";
     }
   }
@@ -976,7 +976,7 @@ function renderAdminProviders(providers) {
             <strong>${escapeHtml(provider.name || "Provider")}</strong>
             <span class="status-pill status-${String(provider.verificationStatus || "not_submitted").toLowerCase()}">${escapeHtml(prettifyStatus(provider.verificationStatus || "NOT_SUBMITTED"))}</span>
           </div>
-          <div class="request-meta">${escapeHtml(provider.serviceCategoryName || "No category")} · ${escapeHtml(provider.city || "")}${provider.state ? `, ${escapeHtml(provider.state)}` : ""}</div>
+          <div class="request-meta">${escapeHtml(provider.serviceCategoryName || "No category")} Ã‚Â· ${escapeHtml(provider.city || "")}${provider.state ? `, ${escapeHtml(provider.state)}` : ""}</div>
           <div class="request-desc">${escapeHtml(provider.providerBio || provider.serviceProof || "No verification details submitted yet.")}</div>
           <div class="tiny">Email: ${escapeHtml(provider.email || "")}</div>
           <div class="tiny">Phone: ${escapeHtml(provider.phoneNumber || "Not added")}</div>
@@ -984,7 +984,7 @@ function renderAdminProviders(providers) {
           <div class="tiny">ID / License: ${escapeHtml(provider.governmentId || "Not added")}</div>
           <div class="tiny">Proof: ${escapeHtml(provider.serviceProof || "Not added")}</div>
           <div class="tiny">Work area: ${escapeHtml(provider.workLocation || "Not set")}</div>
-          <div class="tiny">Submitted: ${escapeHtml(submittedAt)} · Reviewed: ${escapeHtml(reviewedAt)}</div>
+          <div class="tiny">Submitted: ${escapeHtml(submittedAt)} Ã‚Â· Reviewed: ${escapeHtml(reviewedAt)}</div>
           <div class="field verification-notes-field">
             <label for="review-notes-${provider.userId}">Review Notes</label>
             <textarea id="review-notes-${provider.userId}" rows="2" placeholder="Reason for approval or rejection">${escapeHtml(provider.reviewNotes || "")}</textarea>
@@ -1040,7 +1040,7 @@ function renderProviderReviewSummary(summary) {
 
   const average = summary?.averageRating;
   const total = summary?.totalReviews ?? 0;
-  avgEl.textContent = average == null ? "-" : `${Number(average).toFixed(1)} ★`;
+  avgEl.textContent = average == null ? "-" : `${Number(average).toFixed(1)} Ã¢Ëœâ€¦`;
   totalEl.textContent = String(total);
 
   const recentReviews = Array.isArray(summary?.recentReviews) ? summary.recentReviews : [];
@@ -1051,7 +1051,7 @@ function renderProviderReviewSummary(summary) {
 
   listEl.innerHTML = recentReviews.map((review) => {
     const rating = Number(review.rating || 0);
-    const stars = "★".repeat(Math.max(0, Math.min(5, rating))) + "☆".repeat(Math.max(0, 5 - rating));
+    const stars = "Ã¢Ëœâ€¦".repeat(Math.max(0, Math.min(5, rating))) + "Ã¢Ëœâ€ ".repeat(Math.max(0, 5 - rating));
     const reviewedAt = review.createdAt ? new Date(review.createdAt).toLocaleString() : "";
     const comment = review.comment ? escapeHtml(review.comment) : "No comment provided.";
     return `
@@ -1061,7 +1061,7 @@ function renderProviderReviewSummary(summary) {
           <span class="review-stars" aria-label="${rating} stars">${stars}</span>
         </div>
         <p class="review-comment">${comment}</p>
-        <div class="tiny">${escapeHtml(review.categoryName || "Service")} · ${escapeHtml(reviewedAt)}</div>
+        <div class="tiny">${escapeHtml(review.categoryName || "Service")} Ã‚Â· ${escapeHtml(reviewedAt)}</div>
       </article>
     `;
   }).join("");
@@ -1541,7 +1541,7 @@ function setSessionUi() {
 
 function requireAuthOrRedirect(expectedRole) {
   if (!storage.token || !storage.user) {
-    window.location.href = "/auth.html";
+    window.location.href = "auth.html";
     return;
   }
   const actualRole = String(storage.user.role || "").toUpperCase();
